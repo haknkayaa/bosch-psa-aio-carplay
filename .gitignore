@@ -1,0 +1,10 @@
+# build artifacts
+tests/touch_math_test
+*.o
+*.out
+__pycache__/
+*.pyc
+.DS_Store
+# editor
+.vscode/
+.idea/

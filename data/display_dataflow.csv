@@ -1,0 +1,20 @@
+step,component,file,line,symbol,role,value_or_note,evidence_level
+1,HMI AppHmi_SPI,ai_inf4cv_hmi/.../ConnectionClientHandler.cpp,703,vHandleDeviceDetails,trigger,"Runs on device connect; if Apple -> vSetAppleDisplayAttributes",CONFIRMED
+2,HMI AppHmi_SPI,ai_inf4cv_hmi/.../ConnectionClientHandler.cpp,965,vSetAppleDisplayAttributes,writer,"Builds DiPo layer LayerWidth=800 LayerHeight=480",CONFIRMED
+3,HMI->SPI (FI),ai_inf4cv_hmi/.../ConnectionClientHandler.cpp,1036,sendSetDisplayAttributesStart,transport,"Sends display attributes to the SPI middleware",CONFIRMED
+4,SPI Service,ai_spi/components/framework/CCX/src/spi_tclService.cpp,4483,vOnMSSetDisplayAttributes,reader,"Reads HMI u16LayerWidth/Height, calls vSetDispAttr (override)",CONFIRMED
+5,SPI CmdInterface,ai_spi/.../Interface/src/spi_tclCmdInterface.cpp,1580,vSetDispAttr,writer,"Stores config; recomputes DiPo video config",CONFIRMED
+6,SPI Config,ai_spi/.../DynamicConfiguration/src/spi_tclDynamicConfigurationBase.cpp,944,vGetVideoConfigData,reader,"Selects vecDisplayLayerAttr for category DIPO",CONFIRMED
+7,SPI Config,ai_spi/.../DynamicConfiguration/src/spi_tclDynamicConfigurationBase.cpp,780,vGetDisplayLayerAttributeData,transform,"u32ProjScreen_Width = u16LayerWidth (HMI has priority)",CONFIRMED
+8,SPI DiPo adapter,ai_spi/.../DiPo/AdapterPlugins/src/spi_tclDiPOControlAdapterImpl.cpp,1068,vSetVideoConfigInfo,writer,"m_rDiPODisplayAttr.u32Width = u32ProjScreen_Width",CONFIRMED
+9,SPI DiPo->Apple,ai_spi/.../DiPo/AdapterPlugins/src/spi_tclDiPOControlAdapterImpl.cpp,1069,m_rDiPODisplayAttr,output,"Resolution CarPlay sees; reported to Apple over iAP2 at session start",CONFIRMED
+F1,SPI Config (fallback),ai_spi/components/projects/INF4CV/ConfigReader/src/spi_tclDynamicConfiguration.cpp,44,scou16Width_8Inch=800,fallback,"If datapool empty/invalid -> default 800x480",CONFIRMED
+F2,SPI Config (fallback),ai_spi/components/projects/INF4CV/ConfigReader/src/spi_tclDynamicConfiguration.cpp,231,vSetDefaultDisplayAttributes,fallback,"All layers u16LayerWidth=u16ScreenWidth (full width)",CONFIRMED
+D1,SPI Datapool,ai_spi/.../DynamicConfiguration/Datapool/src/Datapool.cpp,496,bReadScreenAttributes,reader,"Reads per-layer u16LayerWidth from persistent binary datapool",CONFIRMED
+R1,ScreenBroker ILM,ai_hmi_base/.../ScreenBrokerPlugins/Shared/IlmAccessor.cpp,308,ilm_surfaceSetSourceRectangle,compositor,"Source rectangle = crop from content buffer",CONFIRMED
+R2,ScreenBroker ILM,ai_hmi_base/.../ScreenBrokerPlugins/Shared/IlmAccessor.cpp,375,ilm_surfaceSetDestinationRectangle,compositor,"Destination rectangle = placement/scaling onto panel",CONFIRMED
+R3,ScreenBroker ILM,ai_hmi_base/.../ScreenBrokerPlugins/Shared/IlmAccessor.cpp,1525,ilm_layerSetDestinationRectangle,compositor,"Layer destination rectangle",CONFIRMED
+T1,SPI DiPo touch,ai_spi/.../DiPo/AdapterPlugins/src/spi_tclDiPOTouchInputAdapterImpl.cpp,184,vSetTouchProperty,writer,"m_u32Width/Height = projection resolution",CONFIRMED
+T2,SPI DiPo touch,ai_spi/.../DiPo/AdapterPlugins/src/spi_tclDiPOTouchInputAdapterImpl.cpp,256,bSendTouchEvent,transform,"x/m_u32Width, y/m_u32Height -> 16-bit normalize (INTEGER division bug)",CONFIRMED
+AA1,HMI AppHmi_SPI,ai_inf4cv_hmi/.../ConnectionClientHandler.cpp,879,vSetAndroidDisplayAttributes,writer,"Android Auto uses the same mechanism (same layers 3502/3503)",CONFIRMED
+RS1,SPI active-config path,ai_spi/.../DiPo/AdapterPlugins/src/spi_tclDiPOControlAdapterImpl.cpp,1062,vSetVideoConfigInfo,store-only,"Active vSetScreenAttr chain only STORES members; no live iAP2 resize found",CONFIRMED

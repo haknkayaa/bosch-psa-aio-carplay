@@ -1,0 +1,7 @@
+product,unit_manufacturer,hardware_part_no,software_family,panel_resolution,carplay_display_area,side_menu,full_screen,source,evidence_level
+"Citroen C4 / C4 X 2024 (lower trim)","Bosch (AIO)","AIO2: 98 635 322 80 00 (partial, third-party install manuals)","MyCitroen Play (no nav)","~1280x480 (measured)","~800x480, CENTERED","yes (both sides)","no","measurement + Ampire RL4-PSAAIO install manual","MEDIUM/INFERRED"
+"Citroen C4 / C4 X higher trim (Drive Plus)","Bosch (AIO) [inferred]","unknown","MyCitroen Drive Plus (nav)","~1280x480 [inferred]","~full width (~1280x425 measured on a UK car)","top thin bar","yes [medium]","measurement + Stellantis press + owner manual","MEDIUM"
+"Nissan INF4CV (OPEN-SOURCE reference only)","Bosch (same G3/SPI stack)","unknown","G3 INF4CV HMI (ai_inf4cv_hmi)","800x480 (source: ScreenWidth=800)","800x480 (LayerWidth=ScreenWidth) => NATIVE FULL SCREEN","none (panel is 800 wide)","yes (because panel == 800)","Bosch public OSS G3 source","CONFIRMED (source, different panel)"
+"PSA/Stellantis NAC","Continental (NOT Bosch)","unknown","NAC / OVIP","unknown","unknown","unknown","unknown","Opel/Peugeot OSS portal; community RE repos","REFERENCE (do not conflate)"
+"PSA/Stellantis RCC","Continental (NOT Bosch)","unknown","Connected Radio (RCC)","unknown","unknown","unknown","unknown","Opel/Peugeot OSS portal","REFERENCE (do not conflate)"
+"Peugeot i-Connect / Opel Multimedia (AIO class)","Bosch (AIO) [inferred]","unknown","i-Connect / Multimedia (brand name)","unknown","unknown","unknown","unknown","-","UNKNOWN"

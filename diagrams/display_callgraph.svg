@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="700" viewBox="0 0 1180 700" font-family="DejaVu Sans, Arial, sans-serif">
+  <defs>
+    <marker id="ar" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#334155"/></marker>
+    <style>
+      .box{stroke:#334155;stroke-width:1.5}.hmi{fill:#e8f0fe}.spi{fill:#e7f6ec}.comp{fill:#fdeede}.data{fill:#f3e8fd}
+      .t{font-size:13px;fill:#111}.s{font-size:11px;fill:#444}.fn{font-size:12px;fill:#0b3d91;font-family:monospace}
+      .edge{stroke:#334155;stroke-width:1.6;fill:none;marker-end:url(#ar)}.lbl{font-size:11px;fill:#334155}
+      .hdr{font-size:15px;font-weight:bold;fill:#111}.ok{font-size:10px;fill:#0a7d33}
+    </style>
+  </defs>
+  <text x="24" y="30" class="hdr">CarPlay (DiPo) display-size call / data flow</text>
+  <text x="24" y="48" class="s">Source: Bosch public OSS "G3", Nissan INF4CV project. NOT the PSA AIO's own source (see docs/06). All edges CONFIRMED from function bodies.</text>
+
+  <rect x="24" y="70" width="330" height="20" fill="#dbe6fb"/><text x="30" y="85" class="t">HMI — AppHmi_SPI (ai_inf4cv_hmi)</text>
+  <rect class="box hmi" x="24" y="100" width="330" height="66"/><text x="34" y="120" class="fn">vHandleDeviceDetails()</text>
+  <text x="34" y="138" class="s">ConnectionClientHandler.cpp:703</text><text x="34" y="156" class="s">On device connect → if Apple ↓</text>
+  <rect class="box hmi" x="24" y="186" width="330" height="82"/><text x="34" y="206" class="fn">vSetAppleDisplayAttributes()</text>
+  <text x="34" y="224" class="s">ConnectionClientHandler.cpp:965</text><text x="34" y="244" class="t">DiPo: LayerWidth=800, LayerHeight=480</text>
+  <text x="34" y="262" class="s">T_DisplayLayerAttributes (DEV_TYPE_DIPO)</text>
+  <rect class="box hmi" x="24" y="288" width="330" height="54"/><text x="34" y="308" class="fn">sendSetDisplayAttributesStart()</text>
+  <text x="34" y="326" class="s">:1036 → FI message to SPI</text>
+
+  <rect x="424" y="70" width="360" height="20" fill="#cfead9"/><text x="430" y="85" class="t">SPI (Smartphone Integration) — ai_spi</text>
+  <rect class="box spi" x="424" y="100" width="360" height="66"/><text x="434" y="120" class="fn">spi_tclService::vOnMSSetDisplayAttributes()</text>
+  <text x="434" y="138" class="s">spi_tclService.cpp:4483</text><text x="434" y="156" class="t">Reads HMI u16LayerWidth/Height → vSetDispAttr (OVERRIDE)</text>
+  <rect class="box spi" x="424" y="186" width="360" height="62"/><text x="434" y="206" class="fn">vGetVideoConfigData → vGetDisplayLayerAttributeData</text>
+  <text x="434" y="224" class="s">spi_tclDynamicConfigurationBase.cpp:944, 780</text><text x="434" y="242" class="t">u32ProjScreen_Width = u16LayerWidth</text>
+  <rect class="box spi" x="424" y="268" width="360" height="66"/><text x="434" y="288" class="fn">spi_tclDiPOControlAdapterImpl::vSetVideoConfigInfo()</text>
+  <text x="434" y="306" class="s">spi_tclDiPOControlAdapterImpl.cpp:1068</text><text x="434" y="326" class="t">m_rDiPODisplayAttr.u32Width = u32ProjScreen_Width</text>
+  <rect class="box comp" x="424" y="356" width="360" height="52"/><text x="434" y="378" class="t">iAP2 CarPlay → Apple device</text>
+  <text x="434" y="396" class="s">CarPlay renders at this resolution (single Primary display)</text>
+
+  <rect x="824" y="70" width="330" height="20" fill="#eadcfb"/><text x="830" y="85" class="t">Priority / fallback sources</text>
+  <rect class="box data" x="824" y="100" width="330" height="80"/><text x="834" y="120" class="fn">Datapool::bReadScreenAttributes()</text>
+  <text x="834" y="138" class="s">Datapool.cpp:496 — persistent binary store</text><text x="834" y="158" class="s">Seeds m_rDisplayAttributes at boot;</text>
+  <text x="834" y="174" class="s">overwritten when the HMI message arrives.</text>
+  <rect class="box data" x="824" y="200" width="330" height="86"/><text x="834" y="220" class="fn">vSetDefaultDisplayAttributes()</text>
+  <text x="834" y="238" class="s">INF4CV spi_tclDynamicConfiguration.cpp:199</text><text x="834" y="258" class="t">800×480 (8 inch) — if datapool empty</text>
+  <text x="834" y="276" class="s">LayerWidth = ScreenWidth (full width)</text>
+  <rect class="box comp" x="824" y="306" width="330" height="102"/><text x="834" y="326" class="t">Priority order (proven by bodies)</text>
+  <text x="834" y="348" class="s">1) HMI SetDisplayAttributes (runtime)</text><text x="834" y="366" class="s">2) Datapool persistent record (boot)</text>
+  <text x="834" y="384" class="s">3) Code default 800×480</text><text x="834" y="402" class="ok">Not comments: vOnMS→vSetDispAttr chain.</text>
+
+  <path class="edge" d="M189,166 L189,186"/><path class="edge" d="M189,268 L189,288"/>
+  <path class="edge" d="M354,318 C400,318 400,133 424,133"/>
+  <path class="edge" d="M604,166 L604,186"/><path class="edge" d="M604,248 L604,268"/><path class="edge" d="M604,334 L604,356"/>
+  <path class="edge" d="M824,150 C790,150 640,150 604,120" stroke-dasharray="5,4"/><text x="636" y="100" class="lbl">boot seed (dashed)</text>
+  <path class="edge" d="M824,244 C790,244 660,220 604,206" stroke-dasharray="5,4"/>
+
+  <text x="24" y="452" class="hdr">Render side (ScreenBroker / GENIVI ILM)</text>
+  <rect class="box comp" x="24" y="467" width="360" height="66"/><text x="34" y="487" class="fn">ilm_surfaceSetSourceRectangle()</text>
+  <text x="34" y="505" class="s">IlmAccessor.cpp:308 — SOURCE = crop from video content</text><text x="34" y="523" class="s">(the resolution)</text>
+  <rect class="box comp" x="410" y="467" width="374" height="66"/><text x="420" y="487" class="fn">ilm_surfaceSetDestinationRectangle()</text>
+  <text x="420" y="505" class="s">IlmAccessor.cpp:375 — DEST = placement/scaling on panel</text><text x="420" y="523" class="t">SOURCE ↔ DEST are INDEPENDENT</text>
+  <rect class="box spi" x="810" y="467" width="344" height="66"/><text x="820" y="487" class="fn">bSendTouchEvent()</text>
+  <text x="820" y="505" class="s">DiPoTouchInputAdapterImpl.cpp:256</text><text x="820" y="523" class="t">x/m_u32Width, y/m_u32Height → 16-bit</text>
+
+  <text x="24" y="566" class="s">Android Auto uses the same path: vSetAndroidDisplayAttributes() + same layers 3502/3503 (ConnectionClientHandler.cpp:879, 1162).</text>
+  <text x="24" y="590" class="s">Active vSetScreenAttr chain (spi_tclCmdInterface.cpp:1596) runs but vSetVideoConfigInfo only STORES member fields —</text>
+  <text x="24" y="608" class="t">no live resize of a running iAP2 session is sent; the stored size is applied at the next session setup.</text>
+</svg>
