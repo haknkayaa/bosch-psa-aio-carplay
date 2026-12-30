@@ -109,6 +109,29 @@ work cannot reach:
 Please keep the evidence-level discipline: cite `file:line`, label confidence, and
 never present an inference as a confirmed fact. Issues and PRs welcome.
 
+## Call for collaboration
+
+**If you have ideas, corrections, or data on this, please open a GitHub issue — let's
+compare notes.** This started as one person's attempt to understand a centered CarPlay
+box and turned into a documented map of the display path; it is deliberately published
+so others can pick it up and take it further.
+
+Especially useful contributions:
+
+- You own a Bosch PSA AIO car (any trim) and can **photograph/measure** the CarPlay
+  layout — standard vs. Drive Plus wide. (No license plates or personal data, please.)
+- You have done **static analysis of the AIO firmware binary** and can confirm where/how
+  the AIO HMI sets the CarPlay layer size.
+- You can **correct or sharpen** any claim here — the source-boundary caveat in
+  [docs/06](docs/06-source-boundary-psa-aio.md) matters most: all current evidence is
+  Nissan **INF4CV**, not the AIO's own (non-public) HMI.
+- You know of a **sanctioned configuration path** (official update / dealer coding) that
+  changes the display mode.
+
+Open an issue titled with your topic, attach what you have, and tag the confidence level
+you are claiming. All discussion stays within the ethics/scope note above: public-source
+research only, no firmware-protection bypass, no vehicle modification.
+
 ## License
 
 Original work in this repo (docs, diagrams, simulator, tests, data) — see
