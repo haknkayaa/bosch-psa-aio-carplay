@@ -9,6 +9,14 @@ The practical question that started it: on the lower-trim unit, CarPlay opens in
 **centered ~800×480 box** with menu columns on both sides, not full width. This repo
 traces, from published source, exactly **which software components decide that**.
 
+![measured layout](diagrams/measured_layout.png)
+
+*The real, measured on-screen layout (≈245 / 792 / 244 px on a 1280-wide panel),
+drawn as an original diagram. No vendor/press/dealer photos are included: they are
+copyrighted, and the dealer listing photo we measured also shows a license plate.
+If you have your own screen photo (no plate or personal data in frame), it can be
+added here.*
+
 > [!IMPORTANT]
 > **Scope and ethics.** This is independent research using only (a) publicly
 > distributed source code, (b) Apple's public documentation, and (c) an original
